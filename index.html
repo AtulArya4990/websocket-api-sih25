@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Test Dashboard</title>
+</head>
+<body>
+  <h1>📡 Live Data</h1>
+  <div id="status">Connecting...</div>
+  <pre id="output"></pre>
+
+  <script>
+    const socket = new WebSocket("ws://" + window.location.host + "/ws");
+    const status = document.getElementById("status");
+    const output = document.getElementById("output");
+
+    socket.onopen = () => {
+      status.textContent = "✅ Connected";
+    };
+
+    socket.onclose = () => {
+      status.textContent = "❌ Disconnected";
+    };
+
+    socket.onmessage = (event) => {
+      const data = JSON.parse(event.data);
+      output.textContent = JSON.stringify(data, null, 2);
+    };
+  </script>
+</body>
+</html>
